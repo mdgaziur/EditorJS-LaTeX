@@ -4,7 +4,8 @@
   "description": "LaTeX block support for EditorJS",
   "main": "./src/index.js",
   "scripts": {
-    "build": "gulp"
+    "build": "gulp",
+    "test": "node --test"
   },
   "repository": {
     "type": "git",
@@ -26,6 +27,7 @@
     "gulp-clean-css": "^4.3.0",
     "gulp-concat": "^2.6.1",
     "gulp-minify": "^3.1.0",
+    "jsdom": "^26.1.0",
     "vinyl-buffer": "^1.0.1",
     "vinyl-source-stream": "^2.0.0"
   },
