@@ -9,26 +9,24 @@ Check the example: https://mdgaziur.github.io/EditorJS-LaTeX/example
 ![Screenshot of EditorJS-LaTeX](./screenshot.png)
 
 ## Setting Up
-Add the following code inside the ```<head>``` tag.
-
+Load Editor.js as usual. For a browser build, serve the bundle from this
+repository's `dist` directory and load it before initializing the editor:
 
 ```html
-<!-- Katex -->
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"/>
-
-<!-- The library itself -->
-<link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/mdgaziur/EditorJS-LaTeX@1.0.5/dist/editorjs-latex.bundle.css"/>
-<script src="https://cdn.jsdelivr.net/gh/mdgaziur/EditorJS-LaTeX@1.0.5/dist/editorjs-latex.bundle-min.js"></script>
+<script src="/dist/editorjs-latex.bundle-min.js"></script>
 ```
-To use with nodejs simply run ```npm i editorjs-latex``` and import using the following code:
+
+With a module bundler, install `editorjs-latex` via npm and import it:
+
 ```javascript
 const EJLaTeX = require('editorjs-latex');
 ```
 
+Both entry points include KaTeX. The first math block adds the tool and
+KaTeX styles to the document once, including the WOFF2 fonts. No extra
+KaTeX script, stylesheet links or font hosting are needed.
 
-To add this library to EditorJS, simply add the follwing code:
+Register the tool with Editor.js:
 
 ```javascript
 tools: {
@@ -39,7 +37,7 @@ tools: {
 }
 ```
 
-If you need to adjust the theming of the editor, you can add CSS rules in the config like:
+Custom CSS in the tool config is applied after the default styles:
 
 ```javascript
 tools: {
@@ -52,6 +50,19 @@ tools: {
     }, ...
 }
 ```
+
+If your page already loads the styles, or its Content Security Policy
+restricts inline styles or `data:` fonts, set `config: { injectStyles: false }`.
+In that case, load KaTeX's `dist/katex.min.css` with its adjacent `fonts/`
+directory and the tool's `dist/editorjs-latex.bundle.css` yourself.
+`config.css` still adds an inline style if provided.
+
+## Building and testing
+Run `npm install`, `npm run build` and `npm test` with Node.js 18 or newer.
+The build generates `dist/editorjs-latex.styles.json` for the npm entry
+point and embeds it in both browser bundles. Rebuild after changing
+`src/style.css` or upgrading KaTeX. See [third-party notices](THIRD_PARTY_NOTICES.txt)
+for the KaTeX and font licenses.
 
 ## Getting data
 The output data of this plugin will look like bellow:

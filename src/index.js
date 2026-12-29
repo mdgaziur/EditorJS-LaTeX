@@ -1,4 +1,5 @@
 const katex = require('katex');
+const styles = require('../dist/editorjs-latex.styles.json');
 
 /*
               EditorJS LaTeX
@@ -8,6 +9,11 @@ const katex = require('katex');
 class EJLaTeX {
     constructor({ data, config }) {
         this.data = data.math;
+
+        if (typeof document !== 'undefined' && (!config || config.injectStyles !== false)
+            && !document.getElementById('editorjs-latex-styles')) {
+            this.addCss(styles, 'editorjs-latex-styles');
+        }
 
         if (config && config.css) {
             this.addCss(config.css);
@@ -73,9 +79,12 @@ class EJLaTeX {
         return true;
     }
 
-    addCss(cssRules) {
+    addCss(cssRules, id) {
         const head = document.head;
         let css = document.createElement('style');
+        if (id) {
+            css.id = id;
+        }
         if (css.styleSheet) {
             css.styleSheet.cssText = cssRules; // Support for IE
         } else {

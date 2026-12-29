@@ -12,9 +12,6 @@
 	font-size: 20px;
 	text-align: center;
 }
-.math-preview * {
-	font-family: 'Katex_Math';
-}
 .math-input {
 	border: 1px solid lightgray;
 	background: none;
